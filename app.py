@@ -326,11 +326,11 @@ def _render(current_step, lv):
                 c1.plotly_chart(build_acceptance(ctrl, deltas[deltas > 0], ctrl_labels, deterministic=is_det), width="stretch", key="s2_acc")
                 c2.markdown(f"**Was {'die Temperatur' if settings.rule == 'metropolis' else 'die Schwelle' if settings.rule == 'threshold' else 'der Wasserspiegel'} bedeutet**")
                 c2.metric("Temperatureinheit", f"{a.unit:.1f} km", help="Mittlere Kantenlänge einer guten Tour: untere Schranke geteilt durch die Zahl der Knoten.")
-                c2.metric("Anfang → Ende", f"{ctrl[0]:.1f} → {ctrl[-1]:.2f} km", help="Kontrollwert der ersten und der letzten Stufe in km.")
+                c2.metric("Anfang → Ende", f"{ctrl[0]:.1f} → {ctrl[-1]:.2f} km", help="Kontrollparameter der ersten und der letzten Stufe in km.")
             improving = int((deltas < -1e-9).sum())
             c2.metric("Nachbarn der besten Tour", f"{len(deltas):,}".replace(",", "."), delta=f"{improving} verkürzen", delta_color="off", help="Zahl der Nachbarn der besten gefundenen Tour und wie viele davon sie noch verkürzen.")
         elif current_step == 3:
-            st.markdown("**Kontrollwert und Annahmequote je Stufe**" if settings.rule != "lahc" else "**Annahmequote über den Lauf**")
+            st.markdown("**Kontrollparameter und Annahmequote je Stufe**" if settings.rule != "lahc" else "**Annahmequote über den Lauf**")
             st.plotly_chart(build_cooling(temps_unit, run.accept_rate, run.worse_rate, rule=settings.rule), width="stretch", key="s3_cooling")
             st.markdown("**Länge der aktuellen und der besten Tour über die Vorschläge**")
             st.plotly_chart(build_trace(run.trace_iter, run.trace_length, run.trace_best, a.bound, a.hc.length, T.tour_length(a.hcr_tour, a.D)), width="stretch", key="s3_trace")
@@ -388,7 +388,7 @@ elif step == 2:
         st.caption(f"Kein Plan, keine Temperatur: bei L = {settings.lahc_length:,} Vorschlägen vergleicht Late Acceptance jeden Kandidaten mit der Tour von vor L Vorschlägen UND mit der aktuellen Tour – kürzer als eine der beiden reicht.".replace(",", "."))
 elif step == 3:
     stage_noun = "Abschnitten" if settings.rule == "lahc" else "Stufen"
-    st.caption(f"{_fmt_int(run.proposals)} Vorschläge in {n_levels} {stage_noun}; angenommen wurden {run.accepted / run.proposals:.1%}, davon {a.worse_share:.0%} Verschlechterungen. Die aktuelle Tour (blau) schwankt zuerst stark und beruhigt sich mit sinkendem Kontrollwert; die beste Tour (rot) fällt nur.")
+    st.caption(f"{_fmt_int(run.proposals)} Vorschläge in {n_levels} {stage_noun}; angenommen wurden {run.accepted / run.proposals:.1%}, davon {a.worse_share:.0%} Verschlechterungen. Die aktuelle Tour (blau) schwankt zuerst stark und beruhigt sich mit sinkendem Kontrollparameter; die beste Tour (rot) fällt nur.")
 elif step == 4:
     st.caption("Die aktuelle Tour bei der gewählten Stufe (blau), darunter blass die beste Tour am Ende. Bei hoher Temperatur ist die Tour ein Wirrwarr, bei sinkender bildet sich die Struktur heraus.")
 else:
@@ -592,7 +592,7 @@ with st.expander("📐 Mathematische Formulierung"):
 | $\pi$, $\pi'$ | aktuelle Tour bzw. vorgeschlagene Nachbartour |
 | $L(\pi)$ | Länge der Tour $\pi$ |
 | $\Delta$ | Längenänderung $L(\pi') - L(\pi)$; positiv heißt Verlängerung |
-| $T$ | Temperatur (Kontrollwert), gemessen in Vielfachen der mittleren Kantenlänge |
+| $T$ | Temperatur (Kontrollparameter), gemessen in Vielfachen der mittleren Kantenlänge |
 | $T_0$, $T_{\text{end}}$ | Anfangs- bzw. Endtemperatur des Abkühlplans |
 | $K$, $k$ | Zahl der Temperaturstufen bzw. Nummer der aktuellen Stufe |
 | $w$ | untere Schranke für die Tourlänge (1-Baum-Schranke) |
@@ -610,7 +610,7 @@ with st.expander("📐 Mathematische Formulierung"):
 **Metropolis-Regel.** Ein Vorschlag $\pi \to \pi'$ mit $\Delta = L(\pi') - L(\pi)$ wird mit $\min\{1, e^{-\Delta/T}\}$ angenommen. Ist der Vorschlag symmetrisch ($q(\pi \to \pi') = q(\pi' \to \pi)$, hier: 2-opt, Or-opt und Tausch mit gleichverteilter Wahl der Kanten), ist bei festem $T$ die **Boltzmann-Verteilung**
 $p_T(\pi) \propto e^{-L(\pi)/T}$ die stationäre Verteilung der Kette (Detailed Balance). Bei $T \to 0$ konzentriert sie sich auf die kürzesten Touren, bei $T \to \infty$ ist sie gleichverteilt – die Demo prüft beides in den Tests (Kette auf 6 Knoten, alle 60 Touren).
 
-**Abkühlplan.** Stufe $k = 0, \dots, K-1$ mit gleichbleibendem Kontrollwert: geometrisch $T_k = T_0 (T_{\text{end}}/T_0)^{k/(K-1)}$, linear $T_k = T_0 + (T_{\text{end}} - T_0)\, k/(K-1)$, logarithmisch $T_k = T_0 \ln 2 / \ln(k+2)$. Nach Hajek konvergiert Simulated Annealing mit $T_k = c / \ln(k+2)$ in Wahrscheinlichkeit gegen ein globales Optimum,
+**Abkühlplan (Cooling Schedule).** Stufe $k = 0, \dots, K-1$ mit konstantem Kontrollparameter: geometrisch $T_k = T_0 (T_{\text{end}}/T_0)^{k/(K-1)}$, linear $T_k = T_0 + (T_{\text{end}} - T_0)\, k/(K-1)$, logarithmisch $T_k = T_0 \ln 2 / \ln(k+2)$. Nach Hajek konvergiert Simulated Annealing mit $T_k = c / \ln(k+2)$ in Wahrscheinlichkeit gegen ein globales Optimum,
 wenn $c$ mindestens die größte Tiefe eines lokalen Minimums ist – in unendlicher Zeit.
 
 **Threshold Accepting** (Dueck & Scheuer 1990). Derselbe Vorschlag $\pi \to \pi'$ wird angenommen, wenn $\Delta \le T_k$ – dieselbe Formel wie Metropolis' Temperaturvergleich, aber ohne Zufallszahl: keine Boltzmann-Verteilung, kein Konvergenzbeweis, nur eine deterministische Faustregel.

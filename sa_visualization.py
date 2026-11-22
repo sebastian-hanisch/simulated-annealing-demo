@@ -81,7 +81,7 @@ def build_acceptance(temps_km, deltas_km, labels, deterministic=False):
 
 def build_cooling(temps_unit, accept_rate, worse_rate, rule="metropolis"):
     """Temperatur/Schwelle/Wasserspiegel (logarithmisch) und Annahmequoten über die Stufen. Bei LAHC gibt es keine Stufen/keinen Plan - nur die Annahmequote."""
-    label = {"metropolis": "Temperatur", "threshold": "Schwelle", "great_deluge": "Wasserspiegel (über der Schranke)"}.get(rule, "Kontrollwert")
+    label = {"metropolis": "Temperatur", "threshold": "Schwelle", "great_deluge": "Wasserspiegel (über der Schranke)"}.get(rule, "Kontrollparameter")
     if rule == "lahc":
         fig = go.Figure()
         fig.add_trace(go.Scatter(x=list(range(1, len(accept_rate) + 1)), y=accept_rate, mode="lines", line=dict(color=TOUR_COLOR, width=2.5), name="alle angenommenen"))
