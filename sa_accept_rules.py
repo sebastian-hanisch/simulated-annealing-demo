@@ -7,7 +7,7 @@ threshold (Threshold Accepting, Dueck & Scheuer 1990): T = Schwelle fuer die Lae
     dieselbe Skala wie Metropolis' Temperatur, nur ohne Zufall.
 great_deluge (Dueck 1993): level = Wasserspiegel, eine ABSOLUTE Tourlaenge (nicht eine Aenderung) -
     ein Kandidat wird angenommen, wenn seine Laenge unter dem Spiegel liegt, unabhaengig von der aktuellen Tour.
-lahc (Late Acceptance Hill Climbing, Burke & Bykov 2012/2017): history_value = die Tourlaenge, die vor L
+lahc (Late Acceptance Hill Climbing, Burke & Bykov 2008/2017): history_value = die Tourlaenge, die vor L
     Vorschlaegen an dieser Ringpufferstelle stand; ein Kandidat wird angenommen, wenn er kuerzer ist als
     DIESER alte Wert ODER kuerzer als die aktuelle Tour - kein Plan, keine Temperatur, nur die Listenlaenge L."""
 

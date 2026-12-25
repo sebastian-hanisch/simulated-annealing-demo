@@ -364,5 +364,7 @@ def test_great_deluge_initial_level_is_auto_lifted_to_the_start_length_at_a_larg
     # ohne die Anhebung in sa_algorithm.anneal() waere das Ergebnis eine Grössenordnung schlechter als Metropolis bei gleichem Budget
     a_gd = ev.analyse(ev.replace(ev.Settings(n=200, budget=200000, rule="great_deluge", gd_t0=300.0, gd_t_end=2.0), seed=100000, chain_seed=0), keep_snapshots=False, with_hc=False)
     a_m = ev.analyse(ev.replace(ev.Settings(n=200, budget=200000), seed=100000, chain_seed=0), keep_snapshots=False, with_hc=False)
+    near(a_gd.gap, 854.0, 10.0)                                            # die Zahl aus der README
+    near(a_m.gap, 8.9, 1.0)
     assert a_gd.gap > a_m.gap + 50.0                                       # dokumentierte Grenze: die Kalibrierung gilt fuer n=60, nicht automatisch fuer groessere Instanzen
     assert a_gd.gap < 2000.0                                               # aber nicht mehr unbegrenzt schlecht (Anhebung auf die Startlaenge greift)

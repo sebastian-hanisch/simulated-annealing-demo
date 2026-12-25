@@ -135,7 +135,7 @@ def test_great_deluge_anfangsabstand_below_start_is_auto_lifted_and_does_not_exp
     _ok(at)
     assert _metric(at, "Beste Tour") is not None
     gap = float(_metric(at, "Beste Tour").rstrip(" %").replace(",", "."))
-    assert gap < 500.0                                                                 # kein katastrophaler Ausreisser (ohne Anhebung: >800 % bei n=200) trotz viel zu kleinem Anfangsabstand
+    assert gap < 500.0                                                                 # kein katastrophaler Ausreisser trotz viel zu kleinem Anfangsabstand
 
 
 def test_threshold_accepting_reuses_schedule_sliders_with_relabeled_help():

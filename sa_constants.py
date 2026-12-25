@@ -41,7 +41,7 @@ START_LABELS = {"random": "Zufällig", "nearest": "Nächster Nachbar"}
 #         Einheiten, Mittel 256). sa_algorithm.anneal() hebt den Anfangsspiegel automatisch auf die Startlaenge an, falls t0 zu klein
 #         gewaehlt wird; t0=280 liefert deshalb 3.3 % (sd 2.3) statt 3.2 % (sd 1.8) bei 300. Einzelne Laeufe frieren bei manchen t0 trotzdem
 #         ein (t0=290: 11.4 % im Mittel, 320: 25.1 %, je ein Lauf mit bis zu 123 % bzw. 318 %) - unabhaengig davon, ob t0 ueber oder unter dem Startabstand liegt. Kalibriert fuer n=60 -
-#         bei deutlich groesseren Instanzen (n=200) reicht das Budget nicht, um mit dem Spiegel Schritt zu halten (Luecke >800 %,
+#         bei deutlich groesseren Instanzen (n=200) reicht das Budget nicht, um mit dem Spiegel Schritt zu halten (Luecke rund 850 %,
 #         siehe README "Was nicht funktioniert hat"); wie bei Metropolis werden t0/t_end nicht automatisch mit n skaliert.
 RULES = ("metropolis", "threshold", "great_deluge", "lahc")
 RULE_LABELS = {"metropolis": "Metropolis", "threshold": "Threshold Accepting", "great_deluge": "Great Deluge", "lahc": "Late Acceptance Hill Climbing"}
@@ -79,7 +79,7 @@ PRESET_HELP = {
     "Kleines Budget (25 Tausend)": "Nur 25 Tausend Vorschläge (ein Hill-Climbing-Abstieg braucht bei 60 Stopps etwa 74 Tausend bewertete Nachbarn): 4.1 % über der Schranke, der Abstieg endet bei 7.9 %.",
     "Großes Budget (1 Million)": "1 Million Vorschläge: 0.7 % über der Schranke; Hill Climbing mit Neustarts (14 Abstiege) erreicht bei gleichem Budget 2.5 %.",
     "2-opt + Or-opt": "Beide Nachbarschaften (je Vorschlag zufällig eine): 1.2 % über der Schranke; Hill Climbing endet mit dieser Nachbarschaft bei 3.7 %, mit Neustarts bei gleichem Budget bei 3.0 %.",
-    "Logarithmischer Plan": "Abkühlplan nach Hajek (T0 · ln 2 / ln(k + 2)), der in der Theorie das Optimum garantiert: 3.4 % über der Schranke statt 1.4 % beim geometrischen Plan - er fällt anfangs rascher als der geometrische Plan und läuft fast durchgehend kalt.",
+    "Logarithmischer Plan": "Abkühlplan nach Hajek (T0 · ln 2 / ln(k + 2)), dessen Konvergenzgarantie nur für unbegrenzte Laufzeit und genügend großes T0 gilt: 3.4 % über der Schranke statt 1.4 % beim geometrischen Plan - er fällt anfangs rascher als der geometrische Plan und läuft fast durchgehend kalt.",
     "Große Instanz (200 Stopps, 1 Million)": "200 Stopps, 1 Million Vorschläge: die beste Tour liegt im Mittel 4.1 % über der Schranke, ein Hill-Climbing-Abstieg endet bei 9.5 % (er braucht etwa 4 Millionen bewertete Nachbarn).",
     "Late Acceptance Hill Climbing": "Listenlänge L = 500, kein Plan, kein Zufall in der Annahme: die beste Tour liegt im Mittel 2.2 % über der Schranke – knapp hinter Metropolis (1.4 %), klar vor Hill Climbing mit Neustarts (4.9 %).",
     "Threshold Accepting": "Dieselben T0/T_end wie Metropolis, aber deterministisch (Δ ≤ Schwelle statt Zufall): 2.7 % über der Schranke – der Zufall in der Annahme bringt gegenüber der reinen Schwelle noch etwas.",
